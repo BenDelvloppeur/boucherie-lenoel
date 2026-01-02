@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette Boucherie Lenoël */
+  --color-primary: #b91c1c; /* Rouge Boucherie */
+  --color-primary-dark: #991b1b;
+  --color-secondary: #1c1917; /* Anthracite */
+  --color-accent: #b45309; /* Bois/Doré */
+  
+  --background: #fafaf9; /* Blanc Crème */
+  --foreground: #1c1917; /* Texte sombre */
+  
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em; /* Touche moderne un peu serrée pour le Serif */
+}
+
+/* Style inspiré du Logo pour les sous-titres */
+.text-brand-sub {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.container-custom {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.btn-primary {
+  @apply bg-primary text-white px-6 py-3 rounded-md font-medium hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2;
+}
+
+.btn-outline {
+  @apply border-2 border-primary text-primary px-6 py-3 rounded-md font-medium hover:bg-primary hover:text-white transition-colors inline-flex items-center justify-center gap-2;
+}
